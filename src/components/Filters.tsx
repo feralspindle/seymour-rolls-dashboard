@@ -6,7 +6,7 @@ export default function Filters() {
   const router = useRouter();
   const sp = useSearchParams();
 
-  const qpGameId = sp.get('gameId') || '';       // value from URL (if any)
+  const qpGameId = sp.get('gameId') || '';
   const [gameIds, setGameIds] = useState<string[]>([]);
   const [selected, setSelected] = useState(qpGameId);
 
@@ -20,18 +20,12 @@ export default function Filters() {
     return () => { alive = false; };
   }, []);
 
-  // keep local state in sync when URL changes externally
-  useEffect(() => {
-    setSelected(qpGameId);
-  }, [qpGameId]);
-
   const apply = (value: string) => {
     if (!value) {
-      router.push('/'); // all games
+      router.push('/');
       return;
     }
-    const qs = new URLSearchParams({ gameId: value }).toString();
-    router.push(`/?${qs}`);
+    router.push(`/game/${encodeURIComponent(value)}`);
   };
 
   return (
@@ -41,7 +35,7 @@ export default function Filters() {
         <select
           className="bg-neutral-900 border border-neutral-800 rounded px-3 py-2 w-80"
           value={selected}
-          onChange={(e) => { setSelected(e.target.value); apply(e.target.value); }}
+          onChange={(e) => { /* setSelected(e.target.value);*/ apply(e.target.value); }}
         >
           <option value="">All games</option>
           {gameIds.map((g) => (
